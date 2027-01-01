@@ -1,29 +1,34 @@
+
 pipeline {
     agent any
+
+    environment {
+        PYTHON = 'C:\\Users\\Nishank MN\\AppData\\Local\\Programs\\Python\\Python312\\python.exe'
+    }
 
     stages {
 
         stage('Python Version') {
             steps {
-                bat '"C:\\Users\\Nishank MN\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" --version'
+                bat '"%PYTHON%" --version'
             }
         }
 
         stage('Install Dependencies') {
             steps {
-                bat '"C:\\Users\\Nishank MN\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" -m pip install -r requirements.txt'
+                bat '"%PYTHON%" -m pip install -r requirements.txt'
             }
         }
 
         stage('Run Tests') {
             steps {
-                bat '"C:\\Users\\Nishank MN\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" manage.py test'
+                bat '"%PYTHON%" manage.py test'
             }
         }
 
         stage('Django Configuration Check') {
             steps {
-                bat '"C:\\Users\\Nishank MN\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" manage.py check'
+                bat '"%PYTHON%" manage.py check'
             }
         }
 
